@@ -1,0 +1,241 @@
+@charset "utf-8";
+
+/* 반응형 */
+
+/* 지수님 파트 */
+
+/* 은빈님 파트 */
+
+/* 승재님 파트 */
+
+/* 반응형 공통 스타일 */
+@media (max-width: 1800px) {
+
+  /* PRODUCT */
+  .section4 h1 {
+    font-size: 65px;
+  }
+
+  /* 제품 사이 선 */
+  .divider h1 {
+    font-size: 45px;
+  }
+
+  /* 제품 설명 */
+  .divider p {
+    font-size: 20px;
+  }
+
+  /* 슬라이더 */
+  .mono {
+    width: 1800px;
+  }
+
+  /* 섹션5 */
+  .section5 {
+    width: 1600px;
+  }
+
+  .while {
+    left: 100px;
+  }
+}
+
+@media (max-width: 1600px) {
+
+  /* 섹션4 */
+  .section4 {
+    height: 900px;
+  }
+
+  /* PRODUCT */
+  .section4 h1 {
+    font-size: 60px;
+  }
+
+  /* 제품 사이 선 */
+  .divider h1 {
+    font-size: 40px;
+  }
+
+  /* 제품 설명 */
+  .divider p {
+    font-size: 18px;
+  }
+
+  /* 슬라이더 */
+  .mono {
+    width: 1550px;
+    height: 650px;
+  }
+
+  /* 섹션5 */
+  .section5 {
+    width: 1550px;
+  }
+
+  /* 슬라이드 이미지 */
+  .swiper-slide img {
+    width: 45%;
+  }
+
+  .divider {
+    height: 350px;
+  }
+
+  .while {
+    left: 50px;
+  }
+
+  .section5_txt2 h2 {
+    font-size: 170px;
+  }
+
+  .footer {
+    display: none;
+  }
+}
+
+@media (max-width: 1440px) {
+
+  .section4 {
+    height: 820px;
+  }
+
+  .section4 h1 {
+    font-size: 50px;
+  }
+
+  .mono {
+    width: 1300px;
+    height: 600px;
+  }
+
+  .divider h1 {
+    padding-top: 20px;
+    line-height: 20px;
+    font-size: 30px;
+  }
+
+  .divider p {
+    font-size: 15px;
+    line-height: 40px;
+  }
+
+  .section5 {
+    width: 1300px;
+  }
+
+  .while {
+    left: -100px;
+  }
+
+  .divider {
+    height: 300px;
+  }
+
+  .footer-content {
+    width: 1440px;
+  }
+
+  .section5_txt2 h2 {
+    font-size: 130px;
+  }
+}
+
+@media (max-width: 1200px) {
+
+  .section4 {
+    height: 720px;
+  }
+
+  .section4 h1 {
+    font-size: 50px;
+  }
+
+  .mono {
+    width: 1100px;
+    height: 500px;
+  }
+
+  .divider h1 {
+    line-height: 20px;
+    font-size: 25px;
+  }
+
+  .divider p {
+    font-size: 11px;
+    line-height: 30px;
+  }
+
+  .section5 {
+    width: 1100px;
+  }
+
+  .while {
+    display: none;
+  }
+
+  .divider {
+    height: 300px;
+  }
+
+  .section5_txt2 h2 {
+    font-size: 120px;
+  }
+
+  .divider {
+    height: 250px;
+  }
+
+  .text_content .btn {
+    width: 80px;
+    height: 25px;
+    padding: 5px;
+    font-size: 16px;
+  }
+
+  .inner_container {
+    width: 500px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .section4 {
+    width: 950px;
+  }
+
+  .section4 h1 {
+    transform: translateY(50%);
+  }
+
+  .section5 {
+    width: 924px;
+  }
+
+  .mono {
+    top: 50px;
+    width: 950px;
+    height: 500px;
+  }
+
+  .swiper-slide {
+    border-radius: 100px 0px 100px 100px;
+  }
+
+  .while {
+    display: none;
+  }
+
+  .section5_txt2 h2 {
+    font-size: 100px;
+  }
+
+  .footer {
+    display: none;
+  }
+
+  .swiper-pagination {
+    display: none;
+  }
+}

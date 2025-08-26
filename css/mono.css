@@ -1,0 +1,1096 @@
+@charset "utf-8";
+
+/* 공통 영역 */
+
+@font-face {
+    font-family: 'yangjin';
+    src: url('https://cdn.jsdelivr.net/gh/supernovice-lab/font@0.9/yangjin.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'StardosStencil';
+    src: url('../fonts/StardosStencil-Bold.ttf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SR';
+    src: url('../fonts/StardosStencil-Regular.ttf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 우측 여백 오류 방지 코드 */
+
+body {
+    overflow-x: hidden;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    /* 가로 스크롤 방지 */
+}
+
+section {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.wrapper {
+    display: flex;
+    justify-content: center;
+    /* 가운데 정렬 */
+    align-items: center;
+    flex-wrap: wrap;
+    /* 줄바꿈 허용 */
+}
+
+/* 우측 여백 오류 방지 코드 */
+
+li {
+    list-style: none;
+    font-family: 'yangjin';
+    font-weight: 500;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 지수님 파트 */
+
+/* 기존 헤더 스타일 유지 */
+.header {
+    position: fixed;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+    background: #efefec;
+    z-index: 1000;
+    height: 85px;
+    transition: all .5s;
+}
+
+/* 로고 컨테이너 스타일 */
+.logo {
+    position: relative;
+    width: 100px;
+    height: 85px;
+    /* 헤더 높이와 동일하게 */
+    padding-top: 16px;
+    margin-left: 50px;
+}
+
+/* 기본 로고 스타일 */
+.default-logo {
+    display: block;
+    width: 80%;
+    transition: opacity .3s ease;
+}
+
+/* 스크롤 다운 시 로고 스타일 */
+.scroll-logo {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    width: 80%;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+/* 다운 상태에서 로고 변경 */
+.header.down .default-logo {
+    opacity: 0;
+}
+
+.header.down .scroll-logo {
+    opacity: 1;
+}
+
+.header.down {
+    background-color: #CA5331;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.header.down .main-menu>li:hover>a {
+    background-color: #efefec;
+    color: #CA5331;
+}
+
+.header.down .main-menu ul li:hover a {
+    color: #fff;
+    background-color: rgba(239, 239, 236, 0.2);
+}
+
+.header.down .main-menu>li>a {
+    color: #fff;
+}
+
+.header.on {
+    height: 300px;
+}
+
+header .logo {
+    width: 100px;
+    padding-top: 16px;
+}
+
+header .logo img {
+    display: block;
+    width: 70%;
+}
+
+.login-join a {
+    display: inline-block;
+    line-height: 25px;
+    font-size: 16px;
+}
+
+.navlogo button {
+    transition: transform 0.3s ease;
+    /* 부드러운 전환 효과 */
+    transform: scale(1.1);
+    /* 10% 확대 */
+}
+
+.navlogo-1 {
+    cursor: pointer;
+    display: block;
+    transform: scale(1.1);
+}
+
+.navlogo-2 {
+    width: 50px;
+    height: 40px;
+    object-fit: contain;
+    transition: all .3s;
+}
+
+.navlogo-2:hover {
+    cursor: pointer;
+    display: block;
+}
+
+.main-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 70px;
+    font-weight: bold;
+}
+
+.user-menu a {
+    padding: 3px 10px;
+}
+
+/* 호버 상태의 네비게이션 버튼 스타일 */
+nav:hover {
+    color: #111;
+    /* 호버 시 글자색 */
+    background-color: #CA5331;
+    /* 호버 시 배경색*/
+}
+
+.main-menu>li {
+    position: relative;
+}
+
+.main-menu>li>a {
+    display: block;
+    width: 100%;
+    line-height: 84px;
+    padding: 0 50px;
+    text-decoration: none;
+    color: #111;
+    font-size: 16px;
+}
+
+.main-menu>li:hover>a {
+    background-color: #CA5331;
+    color: #fff;
+}
+
+.user-menu {
+    display: flex;
+    padding: 25px 0;
+}
+
+/* menu-1 회사스토리 */
+
+.main-menu ul {
+    position: absolute;
+    width: 100%;
+    top: 100px;
+    left: 0;
+    text-align: center;
+    display: none;
+}
+
+.main-menu ul li a {
+    line-height: 50px;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.main-menu ul li:hover a {
+    color: #CA5331;
+}
+
+/* 기본 아이콘 스타일 */
+.default-icon {
+    display: block;
+    transition: opacity .3s ease;
+}
+
+/* 스크롤 다운 시 아이콘 스타일 */
+.scroll-icon {
+    position: absolute;
+    right: 40px;
+    /* 헤더 패딩과 동일하게 조정 */
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+/* 다운 상태에서 아이콘 변경 */
+.header.down .default-icon {
+    opacity: 0;
+}
+
+.header.down .scroll-icon {
+    opacity: 1;
+}
+
+.navlogo-2 {
+    transform: translateY(-10%);
+}
+
+.scroll-icon {
+    transform: translateY(-10%);
+}
+
+/* 은빈님 파트 */
+
+.mainsection-1 {
+    padding: 325px 0;
+    position: relative;
+}
+
+.mainlogo {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    top: -22.5%;
+    right: 0%;
+    background: url('../images/videologo.png')no-repeat center /50%;
+    z-index: 8;
+}
+
+
+.mainvideo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('../images/mainslide.png') no-repeat center/70%;
+    top: -20px;
+    left: 0px;
+    z-index: 9;
+}
+
+
+.btnleft {
+    background: url('../images/btn-left.png') no-repeat center/100%;
+    z-index: 999;
+    object-fit: contain;
+    width: 50px;
+    height: 60px;
+    position: absolute;
+    bottom: 30%;
+    left: 18%;
+    cursor: pointer;
+}
+
+.btnright {
+    background: url('../images/btn-right.png')no-repeat center 100%;
+    z-index: 999;
+    object-fit: contain;
+    width: 50px;
+    height: 60px;
+    position: absolute;
+    bottom: 30%;
+    right: 19%;
+    cursor: pointer;
+}
+
+
+.mainsection-2 {
+    margin-bottom: 10%;
+}
+
+body {
+    background-color: #efefec;
+}
+
+.swiper-video {
+    width: 65%;
+    height: 60vh;
+    border-radius: 50px;
+    transform: translateY(-5%);
+}
+
+.swiper-slide img {
+    position: relative;
+    bottom: 10px;
+}
+
+.mainimg1 {
+    margin-bottom: 15%;
+}
+
+.main-1 {
+    width: 50%;
+    height: 100vh;
+    background: url('../images/main-1.png')no-repeat center/cover;
+    position: relative;
+    cursor: pointer;
+}
+
+.main-right {
+    display: flex;
+}
+
+.relive {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.maintextbanner {
+    background: url('../images/main-1-text.png') no-repeat center/contain;
+    width: 100%;
+    height: 185px;
+    position: relative;
+    left: -10%;
+    z-index: -1;
+}
+
+.maintextbanner h2,
+.maintextbanner2 h2 {
+    color: white;
+    font-size: 80px;
+    text-align: center;
+    padding-top: 4%;
+    display: inline-block;
+    font-family: 'StardosStencil';
+    padding-left: 16%;
+    font-weight: 100;
+}
+
+.maintext1 {
+    width: 80%;
+    margin: 100px auto;
+}
+
+.maintext1 img {
+    transform: translateY(20%);
+}
+
+.maintext1 h1,
+.maintext2 h1 {
+    font-size: 48px;
+    font-family: 'yangjin';
+    line-height: 80px;
+    text-align: center;
+}
+
+.maintext1 h3,
+.maintext2 h3 {
+    font-size: 24px;
+    font-family: 'yangjin';
+    line-height: 50px;
+    text-align: center;
+    font-weight: 400;
+    padding-top: 20px;
+    color: #424242;
+}
+
+.story {
+    position: absolute;
+    left: 100px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.story img {
+    width: 100%;
+    height: 100;
+    display: block;
+}
+
+.story h4 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 5rem;
+    font-family: 'StardosStencil';
+    font-weight: 100;
+    opacity: 0;
+    transition: all .5s;
+}
+
+/* 기존 코드 */
+.storyhover::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    top: 0;
+    left: 0px;
+    border-radius: 48px;
+    opacity: 0;
+    transition: all .5s;
+}
+
+.story:hover .storyhover::after {
+    opacity: 1;
+}
+
+.story:hover h4 {
+    opacity: 1;
+}
+
+.main-2 {
+    width: 50%;
+    height: 100vh;
+    background: url('../images/main-2.png')no-repeat center/cover;
+    position: relative;
+    cursor: pointer;
+}
+
+.maintextbanner2 {
+    background: url('../images/main-2-text.png') no-repeat center/contain;
+    width: 100%;
+    height: 185px;
+    position: relative;
+    right: -10%;
+    z-index: -1;
+}
+
+
+.custom {
+    position: absolute;
+    left: 30%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.reset {
+    position: absolute;
+    left: -15%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.custom img,
+.reset img {
+    width: 100%;
+    display: block;
+}
+
+.custom h4,
+.reset h4 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 25px;
+    font-family: 'StardosStencil';
+    font-weight: 100;
+    opacity: 0;
+    transition: all .5s;
+}
+
+.customhover::after,
+.resethover::after {
+    content: '';
+    position: absolute;
+    width: 98%;
+    height: 98%;
+    background-color: rgba(0, 0, 0, 0.5);
+    top: 0;
+    left: 4px;
+    border-radius: 50px;
+    opacity: 0;
+    transition: all .5s;
+}
+
+.custom:hover .customhover::after {
+    opacity: 1;
+}
+
+.reset:hover .resethover::after {
+    opacity: 1;
+}
+
+.custom:hover h4,
+.reset:hover h4 {
+    opacity: 1;
+}
+
+/* 승재님 파트 */
+
+.section4 {
+    position: relative;
+    width: 100%;
+    height: 1080px;
+    background-color: #642411;
+}
+
+.section4 h1 {
+    font-size: 70px;
+    font-weight: 500;
+    text-align: center;
+    color: #fff;
+    transform: translateY(20%);
+    font-family: 'StardosStencil';
+}
+
+.mono {
+    width: 1920px;
+    height: 817px;
+    transform: translateY(5%);
+    overflow: hidden;
+}
+
+.swiper-slide {
+    position: relative;
+    text-align: center;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    transition: transform 0.3s ease;
+}
+
+.container {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    width: 100%;
+    padding: 7% 10%;
+}
+
+.divider {
+    align-items: center;
+    justify-content: center;
+    height: 420px;
+    border-left: 1px solid #000;
+}
+
+.text_content {
+    transform: translateY(5%);
+    margin-left: 100px;
+}
+
+.divider h1 {
+    font-size: 48px;
+    color: #000;
+    font-family: 'yangjin';
+    line-height: 70px;
+}
+
+.divider p {
+    font-size: 24px;
+    color: #424242;
+    font-family: 'yangjin';
+    line-height: 60px;
+}
+
+.text_content .btn {
+    transform: translateY(100%);
+    width: 128px;
+    height: 42px;
+    border-radius: 50px;
+    background-color: #CA5331;
+    margin: 0 auto;
+    cursor: pointer;
+    padding: 7px;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'yangjin';
+    font-size: 24px;
+}
+
+.text_content .btn:hover {
+    background-color: #fff;
+    border: 1px solid #CA5331;
+    color: #CA5331;
+    transition: all .3s;
+}
+
+.swiper-pagination {
+    position: absolute;
+    transform: translateY(-120%) !important;
+    z-index: 10;
+}
+
+.swiper-pagination-bullet {
+    width: 25px !important;
+    height: 25px !important;
+    background: #EFEFEC !important;
+    opacity: 1 !important;
+    margin: 0 8px !important;
+    transition: all 0.3s ease;
+}
+
+.swiper-pagination-bullet-active {
+    background: #CA5331 !important;
+}
+
+.section5 {
+    width: 1920px;
+    margin: 0 auto;
+}
+
+.section5_bg1 {
+    padding-top: 200px;
+    position: relative;
+    background-color: #EFEFEC;
+    width: 100%;
+    height: 1280px;
+}
+
+@keyframes rotate {
+    from {
+        transform: translate(-50%, -50%) rotate(var(--start-angle));
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(var(--end-angle));
+    }
+}
+
+.rotate-animation {
+    animation: rotate 0.5s ease forwards;
+}
+
+.lp-container {
+    position: relative;
+    width: 100%;
+    height: 1100px;
+    margin: 0 auto;
+}
+
+.lp-image {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, -50%);
+    max-width: 1100px;
+    z-index: 1;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+    --start-angle: 0deg;
+    --end-angle: 0deg;
+}
+
+.center-circle {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background-color: white;
+    border-radius: 50%;
+    z-index: 2;
+    cursor: pointer;
+    border: 3px solid #333;
+}
+
+.center-circle:hover {
+    background-color: #585858;
+    transition: all .5s;
+}
+
+.while {
+    position: relative;
+    z-index: 1;
+    bottom: 460px;
+    left: 250px;
+}
+
+.inner_container {
+    position: relative;
+    width: 1000px;
+    height: 1000px;
+    margin: 0 auto;
+    top: 100px;
+}
+
+.inner_container .txt1 {
+    position: relative;
+    color: #fff;
+    font-family: 'SR';
+    font-size: 38px;
+    font-weight: 400;
+    text-align: center;
+    top: 15%;
+    left: 43%;
+    z-index: 1;
+}
+
+.inner_container .txt2 {
+    position: absolute;
+    color: #fff;
+    font-family: 'yangjin';
+    font-size: 30px;
+    font-weight: 100;
+    text-align: center;
+    z-index: 1;
+    top: 50%;
+    left: 80%;
+}
+
+.inner_container .txt3 {
+    position: absolute;
+    color: #fff;
+    font-family: 'yangjin';
+    font-size: 30px;
+    font-weight: 100;
+    z-index: 1;
+    text-align: center;
+    top: 85%;
+    left: 45%;
+}
+
+.section5_txt1,
+.section5_txt2 {
+    position: relative;
+    z-index: 2;
+}
+
+
+.section5_bg1 h1 {
+    font-family: 'yangjin';
+    font-weight: 500;
+    font-size: 50px;
+    text-align: center;
+}
+
+.section5_bg1 p {
+    font-family: 'yangjin';
+    font-weight: 500;
+    font-size: 14px;
+    text-align: center;
+    color: #4E4E4E;
+}
+
+.section5_bg1 h2 {
+    font-family: 'StardosStencil';
+    font-weight: 200;
+    color: #fff;
+    text-align: center;
+    font-size: 200px;
+    opacity: .5;
+}
+
+.section5_bg2 {
+    background-color: #CA5331;
+    width: 100%;
+    height: 710px;
+}
+
+.footer {
+    background-color: #AF4223;
+    width: 100%;
+    height: 327px;
+    color: white;
+}
+
+.footer_bg {
+    background: url('../images/footer_bg.png')no-repeat;
+    width: 1160px;
+    height: 250px;
+    transform: translate(47%, -88%);
+}
+
+.footer-content {
+    width: 1920px;
+    height: 0;
+    margin: 0 auto;
+    padding: 0 200px;
+    box-sizing: border-box;
+}
+
+.footer-content p {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.footer-content_1 {
+    padding: 10px 0;
+    display: flex;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.footer-content_2 {
+    line-height: 30px;
+    padding: 20px 0;
+}
+
+.footer-content_3 {
+    padding-top: 40px;
+}
+
+.divider_t {
+    margin-top: 5px;
+    content: '';
+    width: 1px;
+    height: 15px;
+    background-color: #fff;
+    display: flex;
+}
+
+.sns {
+    position: relative;
+    justify-content: right;
+    display: flex;
+    gap: 10px;
+    transform: translate(-1%, 90%);
+    z-index: 10;
+}
+
+.yt {
+    width: 55px;
+    height: 55px;
+    border-radius: 100%;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.yt img {
+    position: absolute;
+    top: 13px;
+    transform: translate(18%);
+}
+
+.fb {
+    width: 55px;
+    height: 55px;
+    border-radius: 100%;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.fb img {
+    position: absolute;
+    top: 8px;
+    transform: translate(13%);
+}
+
+.ins {
+    width: 55px;
+    height: 55px;
+    border-radius: 100%;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.ins img {
+    position: absolute;
+    top: 9px;
+    transform: translate(28%);
+}
+
+.apple {
+    width: 55px;
+    height: 55px;
+    border-radius: 100%;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.apple img {
+    position: absolute;
+    top: 8px;
+    transform: translate(40%);
+}
+
+.google {
+    width: 55px;
+    height: 55px;
+    border-radius: 100%;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.google img {
+    position: absolute;
+    top: 6px;
+    transform: translate(18%);
+}
+
+.yt:hover,
+.fb:hover,
+.ins:hover,
+.apple:hover,
+.google:hover {
+    background-color: #818181;
+    transition: all .5s;
+}
+
+.gotop {
+    position: fixed;
+    bottom: 10px;
+    right: 15px;
+    width: 50px;
+    height: 50px;
+    display: none;
+}
+
+.gotop img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+
+.loading {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(#EFEFEC 70vh, #CA5331 70vh);
+    padding-top: 10%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 99999;
+}
+
+.box {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+}
+
+.stick {
+    width: 20%;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 120px;
+    padding: 10px;
+    margin: 0 auto;
+}
+
+.bar {
+    width: 20px;
+    background: linear-gradient(to top, #CA5331, #bd3510);
+    animation: equalize 1.5s infinite ease-in-out;
+}
+
+.bar:nth-child(1) {
+    animation-delay: 0.1s;
+    height: 30%;
+}
+
+.bar:nth-child(2) {
+    animation-delay: 0.3s;
+    height: 60%;
+}
+
+.bar:nth-child(3) {
+    animation-delay: 0.5s;
+    height: 40%;
+}
+
+.bar:nth-child(4) {
+    animation-delay: 0.2s;
+    height: 80%;
+}
+
+.bar:nth-child(5) {
+    animation-delay: 0.4s;
+    height: 50%;
+}
+
+.bar:nth-child(6) {
+    animation-delay: 0.6s;
+    height: 70%;
+}
+
+.bar:nth-child(7) {
+    animation-delay: 0.1s;
+    height: 30%;
+}
+
+.bar:nth-child(8) {
+    animation-delay: 0.5s;
+    height: 90%;
+}
+
+.bar:nth-child(9) {
+    animation-delay: 0.5s;
+    height: 90%;
+}
+
+.bar:nth-child(10) {
+    animation-delay: 0.5s;
+    height: 60%;
+}
+
+.bar:nth-child(11) {
+    animation-delay: 0.2s;
+    height: 90%;
+}
+
+.bar:nth-child(12) {
+    animation-delay: 0.7s;
+    height: 20%;
+}
+
+@keyframes equalize {
+
+    0%,
+    100% {
+        height: 20%;
+    }
+
+    50% {
+        height: 100%;
+    }
+}
